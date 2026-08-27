@@ -48,10 +48,10 @@ dataset_IR/
 
 | Dataset | Download |
 |---------|----------|
-| UIEB    | [Baidu Pan](https://pan.baidu.com/s/1BWtIPz-xUDaatsncOFCJHg?pwd=f2dm) |
-| LSUI    | [Baidu Pan](https://pan.baidu.com/s/1-Nk8iqmOVIl3ulZTHkdpbQ?pwd=f2dm) |
+| UIEB    | [Baidu Pan](https://pan.baidu.com/s/1BWtIPz-xUDaatsncOFCJHg?pwd=123x) |
+| LSUI    | [Baidu Pan](https://pan.baidu.com/s/1-Nk8iqmOVIl3ulZTHkdpbQ?pwd=123x) |
 
-提取码: `f2dm`
+提取码: `123x`
 
 > **Note:** The above links point to the pre-processed train/test splits used in our experiments. You may also use the original UIEB and LSUI datasets and split them following the same directory structure.
 
@@ -59,9 +59,9 @@ dataset_IR/
 
 | Model  | UIEB | LSUI |
 |--------|------|------|
-| F2DM   | [Download](https://pan.baidu.com/s/1iLPj2qeI4iMzBzx_CArIDA?pwd=f2dm) | [Download](https://pan.baidu.com/s/1ppM2CserR_hUOJcuDH7RvQ?pwd=f2dm) |
+| F2DM   | [Download](https://pan.baidu.com/s/1iLPj2qeI4iMzBzx_CArIDA?pwd=123x) | [Download](https://pan.baidu.com/s/1ppM2CserR_hUOJcuDH7RvQ?pwd=123x) |
 
-提取码: `f2dm`
+提取码: `123x`
 
 After downloading, place the checkpoint at:
 
