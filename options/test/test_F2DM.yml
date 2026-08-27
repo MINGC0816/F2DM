@@ -1,0 +1,82 @@
+# Testing configuration for F2DM
+
+name: F2DM-test
+model_type: WfdiffModel
+scale: 1
+num_gpu: 1
+manual_seed: 10
+
+datasets:
+  test_1:
+    name: UIEB
+    type: PairedImageDataset
+    dataroot_gt: ./dataset_IR/UIEB/test/target
+    dataroot_lq: ./dataset_IR/UIEB/test/input
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+  test_2:
+    name: LSUI
+    type: PairedImageDataset
+    dataroot_gt: ./dataset_IR/LSUI/test/GT
+    dataroot_lq: ./dataset_IR/LSUI/test/input
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+  test_3:
+    name: EUVP
+    type: PairedImageDataset
+    dataroot_gt: ./dataset_IR/EUVP/EUVP/gt
+    dataroot_lq: ./dataset_IR/EUVP/EUVP/input
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+network_g:
+  type: WfDiffx2
+  in_channel: 6
+  out_channel: 3
+  inner_channel: 48
+  norm_groups: 24
+  with_time_emb: true
+  schedule_opt:
+    schedule: linear
+    n_timestep: 2000
+    linear_start: !!float 1e-6
+    linear_end: !!float 1e-2
+  sample_proc: ddim
+  local_ensemble: true
+  feat_unfold: true
+  cell_decode: true
+  ppg_input_channels: 3
+
+path:
+  pretrain_network_g: ./experiments/F2DM-train-UIEB-bs16/models/net_g_latest.pth
+  strict_load_g: true
+
+val:
+  save_img: true
+  suffix: ~
+  save_phy: false
+
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 2
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 2
+      test_y_channel: true
+    lpips:
+      type: calculate_lpips
+      crop_border: 2
+      test_y_channel: false
+    uiqm:
+      type: calculate_uiqm
+      crop_border: 2
+      test_y_channel: false
+    uciqe:
+      type: calculate_uciqe
+      crop_border: 2
+      test_y_channel: false

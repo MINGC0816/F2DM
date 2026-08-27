@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Experiments & logs
+experiments/
+results/
+tb_logger/
+wandb/
+
+# Datasets & checkpoints (too large for git)
+dataset_IR/
+*.pth
+*.pt
+
+# OS
+.DS_Store
+Thumbs.db
