@@ -1,7 +1,5 @@
 # Frequency-Domain Divide-and-Conquer Modulation for Underwater Image Enhancement (PRCAI)
 
-Ming Chen
-
 [![PRCAI](https://img.shields.io/badge/PRCAI-Paper-blue.svg)](https://github.com/MINGC0816/F2DM)
 
 <hr />
@@ -55,38 +53,16 @@ dataset_IR/
 
 > **Note:** The above links point to the pre-processed train/test splits used in our experiments. You may also use the original UIEB and LSUI datasets and split them following the same directory structure.
 
-## Pretrained Models
-
-| Model  | UIEB | LSUI |
-|--------|------|------|
-| F2DM   | [Download](https://pan.baidu.com/s/1iLPj2qeI4iMzBzx_CArIDA?pwd=123x) | [Download](https://pan.baidu.com/s/1ppM2CserR_hUOJcuDH7RvQ?pwd=123x) |
-
-提取码: `123x`
-
-After downloading, place the checkpoint at:
-
-```
-experiments/F2DM-train-UIEB-bs16/models/net_g_latest.pth
-```
-
 ## Training
 
 ```bash
-# Linux
 CUDA_VISIBLE_DEVICES=0 python basicsr/train.py -opt options/train/train_F2DM.yml
-
-# Windows (PowerShell)
-$env:CUDA_VISIBLE_DEVICES=0; python basicsr/train.py -opt options/train/train_F2DM.yml
 ```
 
 ## Testing
 
 ```bash
-# Linux
 CUDA_VISIBLE_DEVICES=0 python basicsr/test.py -opt options/test/test_F2DM.yml
-
-# Windows (PowerShell)
-$env:CUDA_VISIBLE_DEVICES=0; python basicsr/test.py -opt options/test/test_F2DM.yml
 ```
 
 Enhanced results will be saved under `results/F2DM-test/`.
@@ -100,7 +76,7 @@ If you find F2DM useful in your research, please cite:
   title={Frequency-Domain Divide-and-Conquer Modulation for Underwater Image Enhancement},
   author={Chen, Ming},
   booktitle={Proceedings of the Pacific Rim International Conference on Artificial Intelligence (PRCAI)},
-  year={2024}
+  year={2026}
 }
 ```
 
